@@ -1,0 +1,74 @@
+/* cssplain.css - Legacy float-based layout (no flex, no grid). */
+/* 1) Basic reset and box-sizing */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; width: 100%; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; overflow: hidden; }
+
+/* 2) Visual rules: main container thicker border, boxes 3px red border */
+.main-container { width: 100%; height: 100vh; border: 3px solid red; background: #fff; padding: 10px; }
+.box { background: #fff; border: 3px solid red; }
+
+/* 3) clearfix hack */
+.clearfix::after { content: ""; display: table; clear: both; }
+
+/* 4) Layout spacing: consistent 10px gaps between floated elements */
+.sidebar { float: left; width: 20%; margin-right: 10px; height: calc(100% - 20px); padding: 10px; border-right-width: 5px; }
+.content-area { float: left; width: calc(100% - 20% - 10px); height: calc(100% - 20px); }
+
+/* Rows: explicit heights relative to content-area height */
+.row { width: 100%; margin-bottom: 10px; }
+/* remove bottom margin on last row so vertical gaps count = 2 * 10px */
+.row-bottom { margin-bottom: 0; }
+
+/* Heights must be calculated from content-area available height minus the two gaps (20px) */
+.row-top  { height: calc((100% - 20px) * 0.25); }
+.row-middle { height: calc((100% - 20px) * 0.5); }
+.row-bottom { height: calc((100% - 20px) * 0.25); }
+
+/* TOP: 4 equal columns. There are 3 gaps of 10px between them: total gaps = 30px */
+.row-top .col { float: left; margin-right: 10px; height: 100%; }
+.row-top .col { width: calc((100% - 30px) / 4); }
+.row-top .col.last { margin-right: 0; }
+
+/* MIDDLE: split into two halves (left + right) with a 10px gap between */
+.row-middle .middle-left { float: left; width: calc(50% - 5px); margin-right: 10px; height: 100%; }
+.row-middle .middle-right { float: left; width: calc(50% - 5px); height: 100%; }
+
+/* middle-left contains two stacked boxes each 50% of the row height minus half gap */
+.middle-left .stack { width: 100%; height: calc((100% - 10px) / 2); margin-bottom: 10px; }
+.middle-left .stack.last { margin-bottom: 0; }
+
+/* middle-right single tall box fills 100% of middle row height */
+.middle-right.box { height: 100%; }
+
+/* BOTTOM: left 75%, right 25% with one 10px gap between them */
+.row-bottom .bot-left { float: left; width: calc((100% - 10px) * 0.6666667); margin-right: 10px; height: 100%; }
+.row-bottom .bot-right { float: left; width: calc((100% - 10px) * 0.3333333); height: 100%; }
+.row-bottom .bot-right.last { margin-right: 0; }
+
+/* Ensure last items in any floated sequence have no right margin */
+.last { margin-right: 0 !important; }
+
+/* MOBILE: single column flow */
+@media (max-width: 750px) {
+  /* Enable scrolling and natural height on mobile */
+  body, .main-container { overflow: auto; height: auto; }
+
+  /* Hide sidebar completely on mobile */
+  .sidebar { display: none !important; }
+
+  /* Stack everything vertically: remove floats and force full width */
+  .sidebar, .content-area, .row-top .col, .row-middle .middle-left, .row-middle .middle-right, .row-bottom .bot-left, .row-bottom .bot-right { float: none !important; width: 100% !important; margin-right: 0 !important; }
+
+  /* On mobile add a thick top border to represent the missing sidebar */
+  .main-container { border-top: 5px solid red; }
+
+  /* Important: fixed box heights so empty boxes render as visible blocks */
+  .box, .middle-left .stack, .row-top .col, .row-bottom .bot-left, .row-bottom .bot-right { height: 100px !important; min-height: 100px !important; }
+
+  /* Spacing for stacked layout: remove right margins, add bottom margins */
+  .box { margin-right: 0 !important; margin-bottom: 10px !important; }
+  .middle-left .stack { margin-right: 0 !important; margin-bottom: 10px !important; }
+  .row-top .col { margin-right: 0 !important; margin-bottom: 10px !important; }
+  .row-bottom .bot-left, .row-bottom .bot-right { margin-right: 0 !important; margin-bottom: 10px !important; }
+}

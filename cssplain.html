@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Plain - Float Layout</title>
+  <link rel="stylesheet" href="cssplain.css">
+   <title>Task 2 - Part B1</title>
+</head>
+<body>
+  <div class="main-container clearfix">
+    <aside class="sidebar box"></aside>
+
+    <section class="content-area">
+      <!-- Row 1: four equal columns -->
+      <div class="row row-top clearfix">
+        <div class="col top col-1 box"></div>
+        <div class="col top col-2 box"></div>
+        <div class="col top col-3 box"></div>
+        <div class="col top col-4 box last"></div>
+      </div>
+
+      <!-- Row 2: middle split -->
+      <div class="row row-middle clearfix">
+        <div class="middle-left">
+          <div class="stack box m1"></div>
+          <div class="stack box m2 last"></div>
+        </div>
+        <div class="middle-right box"></div>
+      </div>
+
+      <!-- Row 3: bottom left 75% + right 25% -->
+      <div class="row row-bottom clearfix">
+        <div class="bot-left box"></div>
+        <div class="bot-right box last"></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
