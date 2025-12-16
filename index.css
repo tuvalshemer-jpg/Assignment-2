@@ -1,0 +1,45 @@
+h1{
+    color: #333333;
+    text-align: center;
+    margin-top: 20px;
+}
+
+h2{
+    color: black;
+    text-align: right;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+div.one {
+    display: block;          
+    border: 2px solid #4A90E2;  
+    border-radius: 10px;    
+    padding: 20px;           
+    margin-left: auto;
+    margin-right: 0;       
+    margin-bottom: 15px;        
+    width: 400px;             
+    text-align: right;       
+    background-color: #f8f9fa;  
+    transition: all 0.3s ease;  
+    cursor: pointer;            
+}
+
+div.one:hover {
+    background-color: #4A90E2;  
+    border-color: #2E5C8A;    
+    transform: translateX(-5px); 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+}
+
+div.one a {
+    text-decoration: none;   
+    color: #333333;
+    font-weight: 500;
+    display: block;        
+}
+
+div.one:hover a {
+    color: white;            
+}
